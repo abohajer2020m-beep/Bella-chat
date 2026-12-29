@@ -1,84 +1,178 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>بيلا شات</title>
+<title>Bella Chat - بيلا شات</title>
 <style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #29213f;
-  color: white;
-  text-align: center;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#17152b;
+ color:white;
 }
-header {
-  background: #7138a5;
-  padding: 22px;
-  font-size: 26px;
-  font-weight: bold;
+header{
+ background:#7138a5;
+ padding:22px;
+ text-align:center;
+ font-size:26px;
+ font-weight:bold;
 }
-.container {
-  padding: 25px;
+.container{padding:18px;max-width:600px;margin:auto}
+.card{
+ background:#292743;
+ padding:18px;
+ border-radius:15px;
+ margin:14px 0;
 }
-input {
-  padding: 14px;
-  width: 80%;
-  border: none;
-  border-radius: 10px;
-  margin: 10px;
-  font-size: 16px;
+input{
+ width:100%;
+ padding:14px;
+ border:0;
+ border-radius:9px;
+ margin:8px 0;
+ font-size:16px;
 }
-button {
-  padding: 14px 25px;
-  background: #d34ba9;
-  color: white;
-  border: none;
-  border-radius: 10px;
-  font-size: 17px;
-  margin: 10px;
+button{
+ border:0;
+ padding:12px 18px;
+ border-radius:9px;
+ background:#7138a5;
+ color:white;
+ font-size:16px;
+ cursor:pointer;
+ margin:4px;
 }
-.room {
-  background: #493665;
-  padding: 20px;
-  margin: 15px;
-  border-radius: 15px;
+button:hover{background:#9255ca}
+.room{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.hidden{display:none}
+.messages{
+ height:250px;
+ overflow-y:auto;
+ background:#17152b;
+ padding:12px;
+ border-radius:10px;
+ margin:12px 0;
+}
+.message{
+ background:#7138a5;
+ padding:10px;
+ border-radius:10px;
+ margin:8px 0;
+}
+footer{
+ text-align:center;
+ padding:20px;
+ color:#aaa;
 }
 </style>
 </head>
 <body>
 
-<header>💜 بيلا شات</header>
+<header>🎙️ Bella Chat</header>
 
 <div class="container">
-<h2>أهلاً بك في بيلا شات</h2>
-<p>تطبيق الدردشة الصوتية والاجتماعية</p>
 
+<section id="login" class="card">
+<h2>مرحباً بك في بيلا شات ❤️</h2>
+<p>أدخل اسمك للانضمام</p>
 <input id="username" placeholder="اكتب اسمك هنا">
+<button onclick="login()">دخول</button>
+</section>
 
-<button onclick="joinRoom()">دخول</button>
+<section id="home" class="hidden">
+<h2>أهلاً <span id="welcome"></span> 👋</h2>
+<div class="card">
+<h3>🌍 غرف الدردشة</h3>
 
-<div class="room">
-<h3>🎤 الغرفة العامة</h3>
-<button onclick="alert('أهلاً بك في الغرفة 💜')">
-دخول الغرفة
+<div class="card room">
+<span>🇾🇪 الغرفة اليمنية</span>
+<button onclick="joinRoom('الغرفة اليمنية')">دخول</button>
+</div>
+
+<div class="card room">
+<span>🌍 غرفة الأصدقاء</span>
+<button onclick="joinRoom('غرفة الأصدقاء')">دخول</button>
+</div>
+
+<div class="card room">
+<span>🎵 غرفة الموسيقى</span>
+<button onclick="joinRoom('غرفة الموسيقى')">دخول</button>
+</div>
+</div>
+</section>
+
+<section id="chat" class="hidden">
+<div class="card">
+<h2 id="roomName">الغرفة</h2>
+<div class="messages" id="messages">
+<div>مرحباً بالجميع ❤️</div>
+</div>
+<input id="messageInput" placeholder="اكتب رسالتك...">
+<button onclick="sendMessage()">إرسال</button>
+<button onclick="leaveRoom()">العودة للغرف</button>
+</div>
+
+<div class="card">
+<h3>🎙️ الدردشة الصوتية</h3>
+<button onclick="alert('الدردشة الصوتية تحتاج إلى خادم اتصال صوتي')">
+🎤 تشغيل الميكروفون
 </button>
 </div>
+</section>
 
-<div class="room">
-<h3>🌍 تعرّف على الأصدقاء</h3>
-<p>استمتع بالتواصل مع الآخرين</p>
 </div>
-</div>
+
+<footer> Bella Chat © 2026 </footer>
 
 <script>
-function joinRoom() {
-  let name = document.getElementById("username").value;
-  if(name.trim() === "") {
-    alert("اكتب اسمك أولاً");
-  } else {
-    alert("أهلاً بك في بيلا شات يا " + name + " 💜");
-  }
+let currentUser = "";
+let currentRoom = "";
+
+function login(){
+ const name=document.getElementById("username").value.trim();
+ if(!name){
+  alert("يرجى كتابة اسمك");
+  return;
+ }
+ currentUser=name;
+ document.getElementById("welcome").textContent=name;
+ document.getElementById("login").classList.add("hidden");
+ document.getElementById("home").classList.remove("hidden");
+}
+
+function joinRoom(room){
+ currentRoom=room;
+ document.getElementById("roomName").textContent=room;
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("chat").classList.remove("hidden");
+ document.getElementById("messages").innerHTML=
+ "<div>أهلاً بك في "+room+" ❤️</div>";
+}
+
+function sendMessage(){
+ const input=document.getElementById("messageInput");
+ const message=input.value.trim();
+ if(!message)return;
+
+ const box=document.getElementById("messages");
+ const div=document.createElement("div");
+ div.className="message";
+ div.textContent=currentUser+": "+message;
+ box.appendChild(div);
+ input.value="";
+ box.scrollTop=box.scrollHeight;
+}
+
+function leaveRoom(){
+ document.getElementById("chat").classList.add("hidden");
+ document.getElementById("home").classList.remove("hidden");
 }
 </script>
 
