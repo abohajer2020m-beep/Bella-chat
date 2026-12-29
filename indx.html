@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بيلا شات</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #29213f;
+  color: white;
+  text-align: center;
+}
+header {
+  background: #7138a5;
+  padding: 22px;
+  font-size: 26px;
+  font-weight: bold;
+}
+.container {
+  padding: 25px;
+}
+input {
+  padding: 14px;
+  width: 80%;
+  border: none;
+  border-radius: 10px;
+  margin: 10px;
+  font-size: 16px;
+}
+button {
+  padding: 14px 25px;
+  background: #d34ba9;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 17px;
+  margin: 10px;
+}
+.room {
+  background: #493665;
+  padding: 20px;
+  margin: 15px;
+  border-radius: 15px;
+}
+</style>
+</head>
+<body>
+
+<header>💜 بيلا شات</header>
+
+<div class="container">
+<h2>أهلاً بك في بيلا شات</h2>
+<p>تطبيق الدردشة الصوتية والاجتماعية</p>
+
+<input id="username" placeholder="اكتب اسمك هنا">
+
+<button onclick="joinRoom()">دخول</button>
+
+<div class="room">
+<h3>🎤 الغرفة العامة</h3>
+<button onclick="alert('أهلاً بك في الغرفة 💜')">
+دخول الغرفة
+</button>
+</div>
+
+<div class="room">
+<h3>🌍 تعرّف على الأصدقاء</h3>
+<p>استمتع بالتواصل مع الآخرين</p>
+</div>
+</div>
+
+<script>
+function joinRoom() {
+  let name = document.getElementById("username").value;
+  if(name.trim() === "") {
+    alert("اكتب اسمك أولاً");
+  } else {
+    alert("أهلاً بك في بيلا شات يا " + name + " 💜");
+  }
+}
+</script>
+
+</body>
+</html>
